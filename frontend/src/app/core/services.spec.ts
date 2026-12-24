@@ -47,6 +47,7 @@ describe('errorMessage', () => {
 describe('LabelPipe', () => {
   it('makes enum names readable', () => {
     expect(new LabelPipe().transform('ACCOUNT_ACCESS')).toBe('Account access');
+    expect(new LabelPipe().transform('WORKPLACE_IT')).toBe('Workplace IT');
     expect(new LabelPipe().transform(null)).toBe('—');
   });
 });

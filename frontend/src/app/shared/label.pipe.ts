@@ -7,7 +7,7 @@ export class LabelPipe implements PipeTransform {
     if (!value) {
       return '—';
     }
-    const words = value.toLowerCase().replaceAll('_', ' ');
+    const words = value.toLowerCase().replaceAll('_', ' ').replace(/\bit\b/, 'IT');
     return words.charAt(0).toUpperCase() + words.slice(1);
   }
 }

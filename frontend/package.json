@@ -5,7 +5,8 @@
     "ng": "ng",
     "start": "ng serve --proxy-config proxy.conf.json",
     "build": "ng build",
-    "test": "ng test --watch=false --browsers=ChromeHeadless --code-coverage"
+    "test": "ng test --watch=false --browsers=ChromeHeadless --code-coverage",
+    "start:demo": "ng serve --configuration demo"
   },
   "private": true,
   "dependencies": {
