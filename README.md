@@ -6,6 +6,18 @@ requester until a human agent has reviewed, edited if needed and approved it. It
 Spring Boot 3, RabbitMQ, PostgreSQL and Angular 17, runs entirely on your machine, and needs no paid
 AI key: a deterministic local analyser does the work by default, and a language model can be plugged in.
 
+## Screenshots
+
+Taken from the Angular application in **demo mode** (fictitious data in the browser, no server).
+
+| Review and approve a draft | Ticket list |
+|---|---|
+| ![Ticket detail with AI analysis panel and editable draft](docs/screenshots/ticket-review.png) | ![Ticket list with filters](docs/screenshots/tickets-agent.png) |
+
+| Metrics | Mobile |
+|---|---|
+| ![Metrics page with charts](docs/screenshots/metrics.png) | <img src="docs/screenshots/mobile-ticket.png" alt="Ticket detail on a phone" width="260"> |
+
 ## Architecture
 
 ```mermaid
@@ -62,10 +74,25 @@ docker compose up --build
 | Swagger UI | http://localhost:4200/swagger-ui.html |
 | RabbitMQ management (`guest` / `guest`) | http://localhost:15672 |
 
+### Front end only: demo mode
+
+No Docker, no back end, only Node:
+
+```bash
+cd frontend
+npm ci
+npm run start:demo
+```
+
+Open http://localhost:4200 and sign in with one of the e-mails below and the password `demo`.
+Demo mode is a separate build configuration: the default build contains none of its code. The six
+initial tickets carry the output of the real local analyser; **tickets you create get a fixed
+placeholder analysis**, since no analysis runs in the browser.
+
 ### Demo accounts
 
-Password for all of them: `demo-pass-2026` (override with `DEMO_PASSWORD`). They exist only when demo
-data is enabled, and every port is bound to `127.0.0.1`: this setup is a local demo, not a deployment.
+With Docker, the password for all of them is `demo-pass-2026` (override with `DEMO_PASSWORD`). They exist
+only when demo data is enabled, and every port is bound to `127.0.0.1`: this setup is a local demo, not a deployment.
 
 | Email | Role | Can |
 |---|---|---|
@@ -130,7 +157,7 @@ mvn -f backend/pom.xml test -Dtest=LocalAnalyserEvaluationTest
 | `scripts/smoke-test.sh` | end-to-end check of a running stack |
 | `scripts/secret-scan.sh` | key-like strings in tracked files and history |
 
-GitHub Actions runs all four on every push.
+GitHub Actions runs all four on every push, the smoke test against the Docker Compose stack.
 
 ## Design decisions
 

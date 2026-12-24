@@ -12,6 +12,7 @@ M2 student building a portfolio project to defend in PFE interviews (France). Co
 - No secrets in the repository; `.env.example` only.
 - Never state an accuracy, test count or behaviour that was not measured or run.
 - The holdout evaluation set is frozen: never tune the analyser against it (see DECISIONS D5).
+- Do not install Docker/Colima (declined by the user); Docker checks happen in GitHub Actions.
 - Ask before installing software; keep resource use on the user's Mac low.
 
 ## Layout
@@ -24,4 +25,6 @@ M2 student building a portfolio project to defend in PFE interviews (France). Co
 - Evaluation: `JAVA_HOME=/opt/homebrew/opt/openjdk@17 mvn -f backend/pom.xml test -Dtest=LocalAnalyserEvaluationTest`
 - Front-end: `cd frontend && npm test` / `npm run build`
 - Everything: `docker compose up --build`
+- Front end with mock data (no Docker): `cd frontend && npm run start:demo`
+- Karma on this Mac: set `CHROME_BIN` to the Playwright `chrome-headless-shell`
 - Secret scan: `scripts/secret-scan.sh`

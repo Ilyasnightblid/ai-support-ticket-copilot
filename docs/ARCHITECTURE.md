@@ -30,3 +30,7 @@ the analysis or handle the ticket manually).
 - REQUESTER: create tickets; see own tickets and approved replies only (never analysis, draft, audit).
 - AGENT: all tickets; edit/approve drafts, assign, start, resolve, re-run analysis.
 - ADMIN: everything an agent can, plus users and metrics.
+
+## Front end
+`core/` (services, interceptor, guards), `shared/`, `pages/`, and `demo/` (mock API, only in the
+`demo` build configuration).

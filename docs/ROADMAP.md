@@ -6,17 +6,15 @@
 - [x] Optional LLM adapter
 - [x] Angular front-end and unit tests
 - [x] Docker Compose, CI, secret scan
-- [ ] Full verification (needs a Docker engine: not installed on this Mac, install approval pending)
-- [x] README, docs/INTERVIEW.md
-- [ ] Screenshots in the README
+- [x] README, docs/INTERVIEW.md, demo mode, screenshots
+- [ ] First CI run on GitHub (after the user pushes): integration tests, Docker Compose, smoke test
 
 ## State on 2026-12-25
-Verified: 46 back-end unit tests, 19 front-end tests, `ng build`, evaluation, secret scan.
-Not yet run: integration tests, `docker compose up`, `scripts/smoke-test.sh`, the UI in a browser, CI.
-Next: with a Docker engine, run `mvn verify`, `docker compose up -d --build --wait`,
-`scripts/smoke-test.sh`, check the UI at desktop and mobile widths, save screenshots in
-`docs/screenshots/`, add them to the README, record the measured test count.
-Proposed engine (awaiting the user's approval): `brew install colima docker docker-compose docker-buildx`,
-`colima start --cpu 2 --memory 4`. Testcontainers with Colima needs
-`DOCKER_HOST=unix://$HOME/.colima/default/docker.sock` and
-`TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock`.
+Verified on the user's Mac (no Docker): 46 back-end unit tests, 23 front-end tests, both Angular builds,
+evaluation, secret scan. On a temporary copy with H2 instead of PostgreSQL and a direct call instead of
+RabbitMQ: the 9 API/security integration tests and `scripts/smoke-test.sh` (this found and led to fixing
+a 403-as-401 bug). UI checked in headless Chrome in demo mode, desktop and 390 px.
+
+Never run: `AnalysisFlowIntegrationTest` (retry, dead-letter queue), anything on real PostgreSQL or
+RabbitMQ, the Dockerfiles, nginx, Compose, CI. The user declined installing Docker.
+Next: read the first CI run and fix what fails.

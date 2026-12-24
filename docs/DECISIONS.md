@@ -12,3 +12,4 @@
 | D8 | No JWT secret in the repo: random one generated if `JWT_SECRET` is unset | One-command demo without committed secrets | Tokens expire on restart when unset |
 | D9 | Integration tests on real PostgreSQL and RabbitMQ (Testcontainers) | H2 and mocked brokers hide real behaviour | Tests need a Docker engine |
 | D10 | Angular 17 as requested | Matches the other portfolio projects | Angular 17 is out of long-term support |
+| D11 | Demo mode is a build configuration with file replacement and a mock interceptor | Show the UI without a server; none of it ships in the default build | The mock repeats some role rules and can drift from the API |

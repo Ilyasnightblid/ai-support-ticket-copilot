@@ -3,6 +3,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -50,6 +51,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Demo build (mock data, no back end)
+        run: npm run build -- --configuration demo
 
   end-to-end:
     runs-on: ubuntu-latest
