@@ -1,0 +1,6 @@
+package com.ilyas.copilot.dto;
+
+import jakarta.validation.constraints.NotNull;
+
+public record AssignRequest(@NotNull Long assigneeId) {
+}
