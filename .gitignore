@@ -1,0 +1,16 @@
+# build output
+backend/target/
+frontend/dist/
+frontend/node_modules/
+frontend/.angular/
+frontend/coverage/
+# local configuration and secrets
+.env
+*.pem
+*.key
+# tooling
+.DS_Store
+.idea/
+*.iml
+.vscode/
+*.log
