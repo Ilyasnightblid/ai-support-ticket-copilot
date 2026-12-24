@@ -1,0 +1,84 @@
+<div class="page-head">
+  <h1>{{ auth.isStaff() ? 'Tickets' : 'My tickets' }}</h1>
+  <a class="button" routerLink="/tickets/new">New ticket</a>
+</div>
+
+<form class="filters card" [formGroup]="filters">
+  <label>Search <input type="search" formControlName="q" placeholder="Title or description"></label>
+  <label>Status
+    <select formControlName="status">
+      <option value="">All</option>
+      @for (status of statuses; track status) {
+        <option [value]="status">{{ status | label }}</option>
+      }
+    </select>
+  </label>
+  @if (auth.isStaff()) {
+    <label>Category
+      <select formControlName="category">
+        <option value="">All</option>
+        @for (category of categories; track category) {
+          <option [value]="category">{{ category | label }}</option>
+        }
+      </select>
+    </label>
+    <label>Priority
+      <select formControlName="priority">
+        <option value="">All</option>
+        @for (priority of priorities; track priority) {
+          <option [value]="priority">{{ priority | label }}</option>
+        }
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" formControlName="assignedToMe"> Assigned to me</label>
+  }
+</form>
+
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+
+@if (page(); as result) {
+  <ul class="tickets">
+    @for (ticket of result.items; track ticket.id) {
+      <li>
+        <a class="card ticket-row" [routerLink]="['/tickets', ticket.id]">
+          <span class="ticket-title">#{{ ticket.id }} {{ ticket.title }}</span>
+          <span class="badges">
+            <app-badge [value]="ticket.status" />
+            @if (ticket.analysisStatus === 'FAILED') {
+              <app-badge value="FAILED" />
+            }
+            @if (ticket.priority) {
+              <app-badge [value]="ticket.priority" />
+            }
+          </span>
+          <span class="muted ticket-meta">
+            {{ ticket.requesterName }} · {{ ticket.createdAt | date: 'd MMM, HH:mm' }}
+            @if (ticket.category) {
+              · {{ ticket.category | label }} · {{ ticket.suggestedTeam | label }} team
+            }
+            @if (ticket.assigneeName) {
+              · assigned to {{ ticket.assigneeName }}
+            }
+          </span>
+        </a>
+      </li>
+    } @empty {
+      <li class="card muted">No ticket matches.</li>
+    }
+  </ul>
+
+  @if (result.total > result.size) {
+    <div class="pager">
+      <button type="button" class="secondary" [disabled]="result.page === 0" (click)="goTo(result.page - 1)">
+        Previous
+      </button>
+      <span>{{ result.page * result.size + 1 }}–{{ result.page * result.size + result.items.length }} of {{ result.total }}</span>
+      <button type="button" class="secondary" [disabled]="(result.page + 1) * result.size >= result.total"
+              (click)="goTo(result.page + 1)">Next</button>
+    </div>
+  }
+} @else if (!error()) {
+  <p class="muted">Loading…</p>
+}

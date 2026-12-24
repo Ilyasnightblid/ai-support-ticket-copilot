@@ -1,0 +1,132 @@
+<a routerLink="/tickets">← Back to tickets</a>
+
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+
+@if (ticket(); as t) {
+  <div class="page-head">
+    <h1>#{{ t.id }} {{ t.title }}</h1>
+    <app-badge [value]="t.status" />
+  </div>
+
+  <ol class="lifecycle" aria-label="Ticket lifecycle">
+    @for (step of ['NEW', 'ANALYSING', 'ANALYSED', 'IN_PROGRESS', 'RESOLVED']; track step) {
+      <li [class.current]="step === t.status" [attr.aria-current]="step === t.status ? 'step' : null">
+        {{ step | label }}
+      </li>
+    }
+  </ol>
+
+  <div class="columns">
+    <div>
+      <section class="card">
+        <h2>Request</h2>
+        <p class="muted">{{ t.requesterName }} · {{ t.createdAt | date: 'd MMM y, HH:mm' }}</p>
+        <p class="pre">{{ t.description }}</p>
+      </section>
+
+      @if (auth.isStaff()) {
+        <section class="card">
+          <h2>{{ t.reply?.approved ? 'Approved reply' : 'Reply draft' }}</h2>
+          @if (t.reply?.approved) {
+            <p class="pre">{{ t.reply!.content }}</p>
+            <p class="approved">✓ Approved by {{ t.reply!.approvedBy }} on {{ t.reply!.approvedAt | date: 'd MMM y, HH:mm' }}</p>
+          } @else if (canReply()) {
+            <p class="warning">Draft only. The requester sees nothing until you approve it.</p>
+            <textarea rows="12" maxlength="4000" aria-label="Reply draft" [ngModel]="draft()"
+                      (ngModelChange)="editDraft($event)"></textarea>
+            <label class="check">
+              <input type="checkbox" [ngModel]="reviewed()" (ngModelChange)="reviewed.set($event)">
+              I have read this reply and it is correct
+            </label>
+            <div class="actions">
+              <button type="button" class="secondary" [disabled]="busy() || !draft().trim()" (click)="saveDraft()">
+                Save draft
+              </button>
+              <button type="button" class="approve" [disabled]="busy() || !reviewed() || !draft().trim()"
+                      (click)="approve()">Approve and send</button>
+            </div>
+          } @else {
+            <p class="muted">
+              {{ analysing() ? 'The draft appears when the analysis is finished.' : 'Start work on the ticket to write a reply.' }}
+            </p>
+          }
+          @if (notice()) {
+            <p class="approved" role="status">{{ notice() }}</p>
+          }
+        </section>
+      } @else {
+        <section class="card">
+          <h2>Reply</h2>
+          @if (t.reply) {
+            <p class="pre">{{ t.reply.content }}</p>
+            <p class="muted">Sent by {{ t.reply.approvedBy }} on {{ t.reply.approvedAt | date: 'd MMM y, HH:mm' }}</p>
+          } @else {
+            <p class="muted">The support team has not replied yet.</p>
+          }
+        </section>
+      }
+    </div>
+
+    @if (auth.isStaff()) {
+      <aside>
+        <section class="card" aria-live="polite">
+          <h2>AI analysis</h2>
+          @if (analysing()) {
+            <p class="analysing"><span class="spinner" aria-hidden="true"></span> Analysing…</p>
+          } @else if (t.analysisStatus === 'FAILED') {
+            <p class="error">The analysis failed after three attempts. Handle the ticket manually or try again.</p>
+          }
+          @if (t.analysis; as a) {
+            <dl>
+              <dt>Category</dt><dd>{{ a.category | label }}</dd>
+              <dt>Priority</dt><dd><app-badge [value]="a.priority" /></dd>
+              <dt>Suggested team</dt><dd>{{ a.suggestedTeam | label }}</dd>
+              <dt>Summary</dt><dd>{{ a.summary }}</dd>
+              <dt>Produced by</dt><dd>{{ a.analyser }}</dd>
+            </dl>
+            <p class="muted">A suggestion, not a decision. Check it before acting.</p>
+          }
+        </section>
+
+        <section class="card">
+          <h2>Handling</h2>
+          <label>Assignee
+            <select [ngModel]="t.assigneeId" (ngModelChange)="assign($event)" [disabled]="t.status === 'RESOLVED'">
+              <option [ngValue]="null" disabled>Unassigned</option>
+              @for (user of staff(); track user.id) {
+                <option [ngValue]="user.id">{{ user.fullName }}</option>
+              }
+            </select>
+          </label>
+          <div class="actions">
+            @if (t.status === 'ANALYSED' || (t.status === 'NEW' && t.analysisStatus === 'FAILED')) {
+              <button type="button" [disabled]="busy()" (click)="act('start')">Start work</button>
+            }
+            @if (t.status === 'IN_PROGRESS') {
+              <button type="button" [disabled]="busy()" (click)="act('resolve')">Mark resolved</button>
+            }
+            @if (!t.reply?.approved && (t.status === 'ANALYSED' || t.analysisStatus === 'FAILED') && t.status !== 'RESOLVED') {
+              <button type="button" class="secondary" [disabled]="busy()" (click)="act('reanalyse')">Analyse again</button>
+            }
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Audit trail</h2>
+          <ul class="trail">
+            @for (event of history(); track $index) {
+              <li>
+                <strong>{{ event.action | label }}</strong>
+                <span class="muted">{{ event.actor }} · {{ event.at | date: 'd MMM, HH:mm:ss' }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+      </aside>
+    }
+  </div>
+} @else if (!error()) {
+  <p class="muted">Loading…</p>
+}
