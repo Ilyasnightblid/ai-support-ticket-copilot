@@ -12,7 +12,10 @@ login() {
 api() { # token method path [json]
   curl -sS -X "$2" "$BASE$3" -H "Authorization: Bearer $1" -H 'Content-Type: application/json' ${4:+-d "$4"}
 }
-code() { api "$@" -o /dev/null -w '%{http_code}'; }
+code() { # token method path [json]: prints only the HTTP status
+  curl -sS -o /dev/null -w '%{http_code}' -X "$2" "$BASE$3" -H "Authorization: Bearer $1" \
+    -H 'Content-Type: application/json' ${4:+-d "$4"}
+}
 expect() { [ "$2" = "$3" ] && echo "ok   $1" || { echo "FAIL $1: expected $3, got $2" >&2; exit 1; }; }
 
 requester=$(login requester@demo.local)
