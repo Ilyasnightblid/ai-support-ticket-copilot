@@ -1,0 +1,90 @@
+{"title": "Locked out of my account", "description": "After three wrong attempts my account is locked and I cannot work. Please unlock it.", "category": "ACCOUNT_ACCESS", "priority": "HIGH"}
+{"title": "Password reset email never arrives", "description": "I requested a password reset twice and nothing arrived in my inbox.", "category": "ACCOUNT_ACCESS", "priority": "MEDIUM"}
+{"title": "Two-factor codes rejected", "description": "The verification code from my phone app is refused and I am blocked before a deadline today.", "category": "ACCOUNT_ACCESS", "priority": "HIGH"}
+{"title": "New joiner needs access to the CRM", "description": "Our new colleague starts on Monday and needs an account with the sales role.", "category": "ACCOUNT_ACCESS", "priority": "MEDIUM"}
+{"title": "How do I change my password?", "description": "Just wondering where the option to change my password is. No rush.", "category": "ACCOUNT_ACCESS", "priority": "LOW"}
+{"title": "Possible hacked account", "description": "I received login alerts from another country and emails were sent from my account. This looks like a security breach.", "category": "ACCOUNT_ACCESS", "priority": "CRITICAL"}
+{"title": "Permission denied on the shared folder", "description": "I get access denied when opening the marketing folder that I used last week.", "category": "ACCOUNT_ACCESS", "priority": "MEDIUM"}
+{"title": "SSO login broken for the whole team", "description": "Nobody in our team can sign in through single sign-on since this morning.", "category": "ACCOUNT_ACCESS", "priority": "HIGH"}
+{"title": "Update the email on my profile account", "description": "My surname changed, could you update my login email when you have time?", "category": "ACCOUNT_ACCESS", "priority": "LOW"}
+{"title": "Remove access for a former employee", "description": "Please deactivate the account of a colleague who left the company last Friday.", "category": "ACCOUNT_ACCESS", "priority": "MEDIUM"}
+{"title": "Session expires every five minutes", "description": "The authentication keeps timing out and I have to log in again and again.", "category": "ACCOUNT_ACCESS", "priority": "MEDIUM"}
+{"title": "Cannot sign in before the board meeting", "description": "I am unable to log in and I need the figures urgently for a meeting.", "category": "ACCOUNT_ACCESS", "priority": "HIGH"}
+{"title": "Question about user roles", "description": "How do I see which permissions each role has? This is not urgent.", "category": "ACCOUNT_ACCESS", "priority": "LOW"}
+{"title": "Charged twice this month", "description": "Our subscription was charged twice on the company card. Please refund one payment.", "category": "BILLING", "priority": "MEDIUM"}
+{"title": "Copy of an old invoice", "description": "Could you send a copy of the invoice from last January when you have time?", "category": "BILLING", "priority": "LOW"}
+{"title": "Wrong VAT number on invoice", "description": "The VAT number printed on our latest invoice is incorrect and accounting cannot book it.", "category": "BILLING", "priority": "MEDIUM"}
+{"title": "Question about pricing for more seats", "description": "Just wondering what the price would be if we add ten users to our plan.", "category": "BILLING", "priority": "LOW"}
+{"title": "Payment failed and service will be suspended", "description": "Our payment failed and the warning says the service stops today. We need this fixed urgently.", "category": "BILLING", "priority": "HIGH"}
+{"title": "Refund not received", "description": "You confirmed a refund three weeks ago but we have not received the amount.", "category": "BILLING", "priority": "MEDIUM"}
+{"title": "Discount missing from quote", "description": "The quote we received does not include the annual discount we were promised.", "category": "BILLING", "priority": "MEDIUM"}
+{"title": "Change billing address", "description": "Our office moved. Please update the billing address for future invoices, no rush.", "category": "BILLING", "priority": "LOW"}
+{"title": "Unknown charge of 4,800 euros", "description": "There is a large charge we do not recognise on our account and finance needs an answer before the deadline today.", "category": "BILLING", "priority": "HIGH"}
+{"title": "Cancel our subscription renewal", "description": "We do not want the automatic renewal of the premium plan next month.", "category": "BILLING", "priority": "MEDIUM"}
+{"title": "Purchase order not on the invoice", "description": "Our purchase order reference is missing so the invoice was rejected.", "category": "BILLING", "priority": "MEDIUM"}
+{"title": "Receipt format question", "description": "How do I download receipts as PDF? Just a question.", "category": "BILLING", "priority": "LOW"}
+{"title": "All customers were billed twice", "description": "Our monthly run debited all customers twice. This is urgent.", "category": "BILLING", "priority": "HIGH"}
+{"title": "Production is down", "description": "The application returns a 500 error for all users and the whole company is stopped.", "category": "BUG", "priority": "CRITICAL"}
+{"title": "App crashes when saving an order", "description": "The application crashes every time I save and I cannot work.", "category": "BUG", "priority": "HIGH"}
+{"title": "Export to Excel fails", "description": "The export button on the reports page fails with an error message.", "category": "BUG", "priority": "MEDIUM"}
+{"title": "Typo on the settings page", "description": "There is a small typo in the title of the settings page. Very minor.", "category": "BUG", "priority": "LOW"}
+{"title": "Dashboard shows wrong totals", "description": "The totals on the dashboard are incorrect compared to the detail lines.", "category": "BUG", "priority": "MEDIUM"}
+{"title": "Data loss after the update", "description": "Since the update, customer records have disappeared for everyone. This is critical data loss.", "category": "BUG", "priority": "CRITICAL"}
+{"title": "Date filter not working", "description": "Filtering by date returns a blank page in the report.", "category": "BUG", "priority": "MEDIUM"}
+{"title": "Cosmetic bug in dark header", "description": "The logo overlaps the header text a little. Cosmetic only.", "category": "BUG", "priority": "LOW"}
+{"title": "Cannot submit expense forms", "description": "The form fails on submit for several colleagues and the deadline is today.", "category": "BUG", "priority": "HIGH"}
+{"title": "Search returns nothing", "description": "The search page stopped working after the update.", "category": "BUG", "priority": "MEDIUM"}
+{"title": "PDF generation broken", "description": "Generated documents are broken and show strange characters.", "category": "BUG", "priority": "MEDIUM"}
+{"title": "Freezes during month-end closing", "description": "The accounting screen freezes and blocks the month-end closing, please help asap.", "category": "BUG", "priority": "HIGH"}
+{"title": "Minor alignment bug", "description": "The columns in one report are slightly misaligned. No rush.", "category": "BUG", "priority": "LOW"}
+{"title": "VPN will not connect", "description": "The VPN refuses to connect so I cannot work from home today.", "category": "NETWORK", "priority": "HIGH"}
+{"title": "Slow wifi in meeting room B", "description": "The wifi connection is very slow in that room.", "category": "NETWORK", "priority": "MEDIUM"}
+{"title": "Office internet outage", "description": "The internet is down for everyone in the building, nobody can work.", "category": "NETWORK", "priority": "CRITICAL"}
+{"title": "Cannot reach the intranet", "description": "The intranet server is unreachable from my desk since this morning.", "category": "NETWORK", "priority": "MEDIUM"}
+{"title": "VPN disconnects regularly", "description": "My VPN keeps disconnecting every twenty minutes.", "category": "NETWORK", "priority": "MEDIUM"}
+{"title": "Guest wifi question", "description": "How do I get the guest wifi code for a visitor next week?", "category": "NETWORK", "priority": "LOW"}
+{"title": "Firewall blocks the supplier portal", "description": "The firewall blocks a portal we need urgently to place orders.", "category": "NETWORK", "priority": "HIGH"}
+{"title": "DNS not resolving an internal name", "description": "The internal address does not resolve on my computer.", "category": "NETWORK", "priority": "MEDIUM"}
+{"title": "High latency on video calls", "description": "Calls have a lot of latency and the network seems unstable.", "category": "NETWORK", "priority": "MEDIUM"}
+{"title": "Proxy setting documentation", "description": "Where can I find the proxy settings? No rush.", "category": "NETWORK", "priority": "LOW"}
+{"title": "Network drive unreachable for the team", "description": "The whole team is unable to connect to the network drive.", "category": "NETWORK", "priority": "HIGH"}
+{"title": "Ethernet port dead", "description": "The ethernet port at desk 14 gives no connectivity.", "category": "NETWORK", "priority": "MEDIUM"}
+{"title": "Company-wide network outage", "description": "Total network outage across all sites, all systems offline, critical.", "category": "NETWORK", "priority": "CRITICAL"}
+{"title": "Laptop will not turn on", "description": "My laptop does not start at all and I cannot work today.", "category": "HARDWARE", "priority": "HIGH"}
+{"title": "Second monitor not detected", "description": "The second monitor stays black when I plug it in.", "category": "HARDWARE", "priority": "MEDIUM"}
+{"title": "Request for a new mouse", "description": "My mouse wheel is a bit noisy, could I get another one when you have time?", "category": "HARDWARE", "priority": "LOW"}
+{"title": "Printer jams constantly", "description": "The printer on floor two jams on almost every page.", "category": "HARDWARE", "priority": "MEDIUM"}
+{"title": "Battery drains very fast", "description": "The laptop battery lasts less than one hour.", "category": "HARDWARE", "priority": "MEDIUM"}
+{"title": "Projector broken before client demo", "description": "The projector in the main room is broken and we have a client demo today, urgent.", "category": "HARDWARE", "priority": "HIGH"}
+{"title": "Headset microphone not working", "description": "People cannot hear me, the headset microphone seems dead.", "category": "HARDWARE", "priority": "MEDIUM"}
+{"title": "Keyboard key sticks", "description": "One key on my keyboard sticks sometimes. Minor issue.", "category": "HARDWARE", "priority": "LOW"}
+{"title": "Docking station stopped charging", "description": "The docking station no longer charges the computer.", "category": "HARDWARE", "priority": "MEDIUM"}
+{"title": "Burning smell from computer", "description": "My computer is overheating and smells of burning, I need a replacement immediately.", "category": "HARDWARE", "priority": "HIGH"}
+{"title": "Ask for a laptop stand and keyboard", "description": "Could I have an external keyboard for my desk? No rush.", "category": "HARDWARE", "priority": "LOW"}
+{"title": "Webcam image is blurry", "description": "The webcam shows a blurry picture during calls.", "category": "HARDWARE", "priority": "MEDIUM"}
+{"title": "Warehouse scanners all fail", "description": "All the handheld scanners stopped and the whole team is blocked.", "category": "HARDWARE", "priority": "HIGH"}
+{"title": "Feature request: export to CSV", "description": "It would be nice to export the ticket list to CSV.", "category": "FEATURE_REQUEST", "priority": "LOW"}
+{"title": "Suggestion for dark mode", "description": "A dark mode would be easier on the eyes. No rush.", "category": "FEATURE_REQUEST", "priority": "LOW"}
+{"title": "Please add keyboard shortcuts", "description": "Could you add shortcuts for the most common actions?", "category": "FEATURE_REQUEST", "priority": "LOW"}
+{"title": "Integration with our calendar", "description": "It would be great to have an integration that shows deadlines in the calendar.", "category": "FEATURE_REQUEST", "priority": "LOW"}
+{"title": "Option to schedule reports", "description": "We would love an option to email the report every Monday.", "category": "FEATURE_REQUEST", "priority": "LOW"}
+{"title": "Add a French translation", "description": "Please add support for French in the interface.", "category": "FEATURE_REQUEST", "priority": "LOW"}
+{"title": "Improve the approval workflow", "description": "It would help to have the ability to delegate approvals during holidays, we lose time today.", "category": "FEATURE_REQUEST", "priority": "MEDIUM"}
+{"title": "Idea for the mobile app", "description": "I have an idea: notifications when an order ships.", "category": "FEATURE_REQUEST", "priority": "LOW"}
+{"title": "Bulk actions enhancement", "description": "An enhancement to select several rows at once would save time.", "category": "FEATURE_REQUEST", "priority": "LOW"}
+{"title": "Wish: remember my filters", "description": "I wish the page remembered my filters between visits.", "category": "FEATURE_REQUEST", "priority": "LOW"}
+{"title": "Add two more columns", "description": "Would be nice to add the region and owner columns.", "category": "FEATURE_REQUEST", "priority": "LOW"}
+{"title": "Ability to tag records", "description": "The ability to add tags to records would help us sort them.", "category": "FEATURE_REQUEST", "priority": "LOW"}
+{"title": "Suggest an audit export for compliance", "description": "Our auditors will want this next quarter: please add an export of the change history.", "category": "FEATURE_REQUEST", "priority": "MEDIUM"}
+{"title": "Question about opening hours", "description": "What are the support opening hours during the holidays?", "category": "GENERAL", "priority": "LOW"}
+{"title": "Training for new staff", "description": "Just wondering whether you organise training sessions for new staff.", "category": "GENERAL", "priority": "LOW"}
+{"title": "Thank you", "description": "I wanted to thank the person who helped me yesterday.", "category": "GENERAL", "priority": "LOW"}
+{"title": "Where should I send this request?", "description": "I am not sure who handles office moves, can you point me to the right team?", "category": "GENERAL", "priority": "MEDIUM"}
+{"title": "User guide location", "description": "Where can I find the user guide? No rush.", "category": "GENERAL", "priority": "LOW"}
+{"title": "Follow-up on my visit", "description": "I came to the desk on Tuesday and was told someone would call me back.", "category": "GENERAL", "priority": "MEDIUM"}
+{"title": "Meeting room booking policy", "description": "Question: how far in advance may we reserve a room?", "category": "GENERAL", "priority": "LOW"}
+{"title": "Feedback on the helpdesk", "description": "The answers have been quick lately, keep it up.", "category": "GENERAL", "priority": "LOW"}
+{"title": "Request for a contract contact", "description": "Who is our contact for the service contract? We need to discuss it this month.", "category": "GENERAL", "priority": "MEDIUM"}
+{"title": "Holiday schedule", "description": "Is the helpdesk open on the first of May?", "category": "GENERAL", "priority": "LOW"}
+{"title": "Onboarding checklist", "description": "Can you share the checklist we should follow for onboarding next week?", "category": "GENERAL", "priority": "MEDIUM"}
+{"title": "Newsletter subscription", "description": "Please stop sending me the internal newsletter when you have time.", "category": "GENERAL", "priority": "LOW"}
